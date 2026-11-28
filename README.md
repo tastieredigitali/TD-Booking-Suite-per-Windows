@@ -33,7 +33,7 @@ TD Booking Suite è nato per chi non vuole abbonarsi, o restare abbonato, alle p
 
 Il programma non è un sito e non va messo su Internet: lavora sul PC. Il collegamento con i clienti passa dal **sito WordPress dell'attività**, con il plugin che si scarica dal programma.
 
-- **Prenotazioni dal sito, anche a PC spento.** Il cliente sceglie servizio, operatore, giorno e orario nella pagina del tuo sito. Quando il PC è acceso, ogni 2 minuti il programma manda al sito servizi, operatori e orari liberi e prende le richieste arrivate. Non c'è nessuna porta da aprire nel router.
+- **Prenotazioni dal sito, anche a PC spento.** Il cliente sceglie servizio, operatore, giorno e orario nella pagina del tuo sito. Quando il PC è acceso, ogni 5 minuti (il tempo si cambia nel plugin) il programma manda al sito servizi, operatori e orari liberi e prende le richieste arrivate. Non c'è nessuna porta da aprire nel router.
 - **Le richieste diventano prenotazioni come le altre.** Se quell'orario nel frattempo l'hai dato al banco, la richiesta arriva tra quelle da confermare: la accetti, la sposti o la rifiuti, e il cliente riceve l'email.
 - **Agenda riservata sul sito.** Titolare e collaboratori vedono le prenotazioni dal telefono, in una pagina del sito protetta da password, e aggiungono appuntamenti. Per spostare o annullare serve il programma.
 - **Il sito come archivio.** Se lo accendi, il sito tiene una copia cifrata di prenotazioni, clienti, schede di lavoro, consensi e riepilogo degli scontrini: se il PC si rompe, si riprende tutto da lì.
