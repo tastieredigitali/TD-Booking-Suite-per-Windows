@@ -95,7 +95,7 @@ jobs:
 
       # Solo se chiesto (Pubblica il rilascio), e solo dopo la prova di installazione: v<versione>, il rilascio principale.
       # I programmi installati lo cercano qui per «Aggiorna ora» (Rpc/Licenza.cs).
-      # Con l'MSI i plugin: td-booking-suite-<v>.zip per WordPress, pkg_tdbooking.zip e tdbs-joomla-update.xml per Joomla:
+      # Con l'MSI i plugin: td-booking-suite-wp-<v>.zip per WordPress, td-booking-suite-joomla-<v>.zip e tdbs-joomla-update.xml per Joomla:
       # i siti si aggiornano da qui (suite/joomla/build.py, chiamato da build.ps1).
       - name: SHA-256 dell'MSI
         if: inputs.rilascio
@@ -109,9 +109,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/*.msi dist/*.msi.sha256 dist/td-booking-suite-*.zip dist/pkg_tdbooking*.zip dist/tdbs-joomla-update.xml --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" dist/*.msi dist/*.msi.sha256 dist/td-booking-suite-wp-*.zip dist/td-booking-suite-joomla-*.zip dist/tdbs-joomla-update.xml --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" dist/*.msi dist/*.msi.sha256 dist/td-booking-suite-*.zip dist/pkg_tdbooking*.zip dist/tdbs-joomla-update.xml --repo "$GITHUB_REPOSITORY" --target main --latest \
+            gh release create "$TAG" dist/*.msi dist/*.msi.sha256 dist/td-booking-suite-wp-*.zip dist/td-booking-suite-joomla-*.zip dist/tdbs-joomla-update.xml --repo "$GITHUB_REPOSITORY" --target main --latest \
               --title "TD Booking Suite per Windows $TAG" \
               --notes "Un solo MSI per Un PC solo, per il server e per le postazioni: la scelta si fa durante l'installazione; installato sopra una 2.x la aggiorna e tiene i dati. 7 giorni di prova. Firmato digitalmente da Tastiere Digitali."
           fi
