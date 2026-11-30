@@ -2,7 +2,7 @@
 
 **Agenda, clienti e cassa in un programma per Windows, collegato al tuo sito. Si paga una volta: niente abbonamento e niente commissioni sulle prenotazioni.**
 
-TD Booking Suite è nato per chi non vuole abbonarsi, o restare abbonato, alle piattaforme di prenotazione. Il programma sta sul PC dell'attività, con i suoi dati. Le prenotazioni online arrivano dal **tuo sito WordPress**, con il tuo nome, e non da un portale che mostra anche i concorrenti. Lo fa [Tastiere Digitali](https://tastieredigitali.tech).
+TD Booking Suite è nato per chi non vuole abbonarsi, o restare abbonato, alle piattaforme di prenotazione. Il programma sta sul PC dell'attività, con i suoi dati. Le prenotazioni online arrivano dal **tuo sito WordPress o Joomla**, con il tuo nome, e non da un portale che mostra anche i concorrenti. Lo fa [Tastiere Digitali](https://tastieredigitali.tech).
 
 **[Scarica l'ultima versione](../../releases/latest)**: un solo file MSI. I primi 7 giorni sono di prova gratuita, con tutte le funzioni. Le **[istruzioni complete in PDF](Istruzioni-TD-Booking-Suite-Windows.pdf)** spiegano tutto, passo per passo.
 
@@ -31,9 +31,10 @@ TD Booking Suite è nato per chi non vuole abbonarsi, o restare abbonato, alle p
 
 ## Collegato al tuo sito
 
-Il programma non è un sito e non va messo su Internet: lavora sul PC. Il collegamento con i clienti passa dal **sito WordPress dell'attività**, con il plugin che si scarica dal programma.
+Il programma non è un sito e non va messo su Internet: lavora sul PC. Il collegamento con i clienti passa dal **sito dell'attività, WordPress o Joomla**, con il plugin che si scarica dal programma.
 
 - **Prenotazioni dal sito, anche a PC spento.** Il cliente sceglie servizio, operatore, giorno e orario nella pagina del tuo sito. Quando il PC è acceso, ogni 5 minuti (il tempo si cambia nel plugin) il programma manda al sito servizi, operatori e orari liberi e prende le richieste arrivate. Non c'è nessuna porta da aprire nel router.
+- **Ristoranti.** Il cliente sceglie quante persone, giorno e orario, lascia nome, telefono, l'email solo se vuole la conferma e le intolleranze: il sito offre solo gli orari in cui c'è posto per quel numero di persone, non mostra mai i coperti e per i gruppi più grandi dice di chiamare.
 - **Le richieste diventano prenotazioni come le altre.** Se quell'orario nel frattempo l'hai dato al banco, la richiesta arriva tra quelle da confermare: la accetti, la sposti o la rifiuti, e il cliente riceve l'email.
 - **Agenda riservata sul sito.** Titolare e collaboratori vedono le prenotazioni dal telefono, in una pagina del sito protetta da password, e aggiungono appuntamenti. Per spostare o annullare serve il programma.
 - **Il sito come archivio.** Se lo accendi, il sito tiene una copia cifrata di prenotazioni, clienti, schede di lavoro, consensi e riepilogo degli scontrini: se il PC si rompe, si riprende tutto da lì.
@@ -116,7 +117,7 @@ Il prezzo è su richiesta. **Contattaci da [tastieredigitali.tech](https://tasti
 ## Requisiti
 
 - Windows 10 o 11 a 64 bit, con 4 GB di RAM e qualche GB libero.
-- Per le prenotazioni online: un sito WordPress dell'attività, dove installare il plugin.
+- Per le prenotazioni online: un sito WordPress o Joomla (4.4, 5 o 6) dell'attività, dove installare il plugin.
 - Per gli scontrini: un registratore telematico RCH o Epson collegato alla rete del negozio.
 
 ## Domande
