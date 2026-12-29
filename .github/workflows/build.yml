@@ -5,13 +5,21 @@
 # Secret di questa repo: SORGENTE_TOKEN (token con Contents in sola lettura su TD-Booking-Suite-Windows e su
 # TD-Booking-Suite, il suo sottomodulo); facoltativi quelli della firma (WINDOWS_CERT_*, AZURE_*, ARTIFACT_SIGNING_*).
 # Questo file si tiene in vetrina/.github/workflows/build.yml del sorgente e si copia qui, stessa cartella.
+# «Cosa costruire»: Programma e plugin (tutto, come sempre) · Solo programma (l'MSI; nel rilascio restano i plugin già
+# pubblicati) · Solo plugin (pochi secondi, senza Windows e senza firme: i plugin vanno nel rilascio che c'è già e i siti
+# li vedono come aggiornamento).
 name: Build
 
 on:
   workflow_dispatch:
     inputs:
+      cosa:
+        description: "Cosa costruire"
+        type: choice
+        options: ["Programma e plugin", "Solo programma", "Solo plugin"]
+        default: "Programma e plugin"
       rilascio:
-        description: "Pubblica il rilascio con l'MSI"
+        description: "Pubblica il rilascio"
         type: boolean
         default: false
       ramo:
@@ -26,7 +34,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Solo plugin: i due pacchetti (WordPress e Joomla) dagli stessi file, senza compilare il programma. Con «Pubblica il
+  # rilascio» si aggiungono all'ultimo rilascio: il plugin dei siti prende lo zip con la versione più alta
+  # (quelli di prima restano, così un aggiornamento già proposto a un sito non trova il file sparito).
+  plugin:
+    if: inputs.cosa == 'Solo plugin'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: Sorgente
+        uses: actions/checkout@v4
+        with:
+          repository: tastieredigitali/TD-Booking-Suite-Windows
+          token: ${{ secrets.SORGENTE_TOKEN }}
+          ref: ${{ inputs.ramo || 'main' }}
+          submodules: true
+      - name: Pacchetti del plugin
+        id: zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd suite/wordpress
+          for f in td-booking-suite/*.php; do php -l "$f" >/dev/null; done
+          V=$(sed -n "s/^const TDBS_VERSION='\([0-9.]*\)';.*/\1/p" td-booking-suite/td-booking-suite.php)
+          [ -n "$V" ] || { echo "versione del plugin WordPress non trovata"; exit 1; }
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          zip -qr "$GITHUB_WORKSPACE/dist/td-booking-suite-wp-$V.zip" td-booking-suite
+          python3 ../joomla/build.py "$GITHUB_WORKSPACE/dist"
+          ls -l "$GITHUB_WORKSPACE/dist"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Plugin nel rilascio
+        if: inputs.rilascio
+        shell: bash
+        env:
+          V: ${{ steps.zip.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName) || { echo "Nessun rilascio: la prima volta serve «Programma e plugin»."; exit 1; }
+          gh release upload "$TAG" dist/td-booking-suite-wp-$V.zip dist/td-booking-suite-joomla-$V.zip dist/tdbs-joomla-update.xml --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Plugin $V nel rilascio $TAG"
+
   build:
+    if: inputs.cosa != 'Solo plugin'
     runs-on: windows-latest
     permissions:
       contents: write  # il rilascio e la pagina si pubblicano da questo job
@@ -81,6 +133,24 @@ jobs:
         run: |
           pwsh net/installer/build.ps1
           "version=$(([xml](Get-Content net/Directory.Build.props)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1)" >> $env:GITHUB_OUTPUT
+      # Solo programma: nel rilascio restano i plugin già pubblicati (quelli dell'ultimo rilascio), non quelli del sorgente
+      - name: Plugin già pubblicati
+        if: inputs.cosa == 'Solo programma'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir old
+          if gh release download --repo "$GITHUB_REPOSITORY" --dir old --pattern 'td-booking-suite-wp-*.zip' --pattern 'td-booking-suite-joomla-*.zip' --pattern 'tdbs-joomla-update.xml' \
+             && ls old/td-booking-suite-wp-*.zip old/td-booking-suite-joomla-*.zip old/tdbs-joomla-update.xml >/dev/null 2>&1; then
+            rm -f dist/td-booking-suite-wp-*.zip dist/td-booking-suite-joomla-*.zip dist/tdbs-joomla-update.xml
+            # uno per tipo, il più recente
+            cp "$(ls old/td-booking-suite-wp-*.zip | sort -V | tail -1)" "$(ls old/td-booking-suite-joomla-*.zip | sort -V | tail -1)" old/tdbs-joomla-update.xml dist/
+          else
+            echo "Nessun plugin già pubblicato: nel rilascio vanno quelli del sorgente."
+          fi
+          ls -l dist
       - name: Prova di installazione
         run: pwsh net/installer/smoke-test.ps1
       # solo i registri della prova d'installazione, come TD Stokk e TD Velo: l'MSI non passa dallo spazio di Actions
